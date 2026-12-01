@@ -5,7 +5,7 @@ import {
   orderByKey,
   query,
   ref,
-} from '@firebase/database';
+} from 'firebase/database';
 import {
   afterEach,
   beforeEach,

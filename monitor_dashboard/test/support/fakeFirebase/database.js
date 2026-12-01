@@ -1,4 +1,4 @@
-// An in-memory stand-in for the parts of `@firebase/database` the dashboard uses.
+// An in-memory stand-in for the parts of `firebase/database` the dashboard uses.
 //
 // Like the real SDK, a `child_added` listener first gets the children that already exist (only those
 // after the key under `startAfter(key)`, and only the last N of them under `limitToLast(N)`),

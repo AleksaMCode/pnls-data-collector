@@ -373,12 +373,20 @@ function StatCard({
 }
 
 StatCard.propTypes = {
-  data: PropTypes.arrayOf(PropTypes.number).isRequired,
+  data: PropTypes.arrayOf(PropTypes.number),
   dates: PropTypes.arrayOf(PropTypes.string),
+  dayCount: PropTypes.number,
+  hideSparkLineChart: PropTypes.bool,
+  hideTrendValues: PropTypes.bool,
   interval: PropTypes.string.isRequired,
+  isLoading: PropTypes.bool,
+  liveFeed: PropTypes.bool,
+  liveValue: PropTypes.number,
+  prevValue: PropTypes.number,
   title: PropTypes.string.isRequired,
-  trend: PropTypes.oneOf(['down', 'neutral', 'up']).isRequired,
-  value: PropTypes.string.isRequired,
+  // Without a trend, the card computes one from value and prevValue.
+  trend: PropTypes.oneOf(['down', 'neutral', 'up']),
+  value: PropTypes.number.isRequired,
 };
 
 export default StatCard;

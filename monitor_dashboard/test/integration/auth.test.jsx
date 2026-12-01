@@ -193,23 +193,20 @@ describe('signing out', () => {
     expect(fakeAuth.currentUser).toBeNull();
   });
 
-  it.fails(
-    'forgets the stats of the viewer who signed out. Known bug: the query cache outlives the session',
-    async () => {
-      const { user } = renderApp({ route: '/home' });
-      await screen.findAllByText(
-        fixtures.total.probeRequestCount.toLocaleString(),
-      );
-      await signOut(user);
-      await waitFor(() => expect(currentPath()).toBe('/login'));
-      const before = requestsTo('/stats/total').length;
+  it('forgets the stats of the viewer who signed out', async () => {
+    const { user } = renderApp({ route: '/home' });
+    await screen.findAllByText(
+      fixtures.total.probeRequestCount.toLocaleString(),
+    );
+    await signOut(user);
+    await waitFor(() => expect(currentPath()).toBe('/login'));
+    const before = requestsTo('/stats/total').length;
 
-      await signIn(user, VIEWER.email, VIEWER.password);
-      await waitFor(() => expect(currentPath()).toBe('/home'));
+    await signIn(user, VIEWER.email, VIEWER.password);
+    await waitFor(() => expect(currentPath()).toBe('/home'));
 
-      await waitFor(() =>
-        expect(requestsTo('/stats/total').length).toBe(before + 1),
-      );
-    },
-  );
+    await waitFor(() =>
+      expect(requestsTo('/stats/total').length).toBe(before + 1),
+    );
+  });
 });

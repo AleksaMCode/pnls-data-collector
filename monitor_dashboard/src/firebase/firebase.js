@@ -11,7 +11,7 @@ import {
   off,
   orderByKey,
   startAfter,
-} from '@firebase/database';
+} from 'firebase/database';
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,

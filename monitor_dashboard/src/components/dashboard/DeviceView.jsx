@@ -65,7 +65,6 @@ export default function DeviceView() {
   const [rows, setRows] = useState([]);
   const [filterInput, setFilterInput] = useState('');
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
-  const filtersRef = useRef(filters);
   const bottomRef = useRef(null);
   const { enabled } = useLiveCount();
 
@@ -102,18 +101,12 @@ export default function DeviceView() {
   }, [deviceSeriesQuery.data]);
 
   useEffect(() => {
-    filtersRef.current = filters;
-  }, [filters]);
-
-  useEffect(() => {
     if (!normalizedDeviceId || !enabled) return;
 
     setRows([]);
 
+    // Keep every row: the SSID filters apply when rendering, so removing a filter brings its rows back.
     const unsubscribe = subscribeToDeviceLiveData(normalizedDeviceId, (row) => {
-      if (filtersRef.current.includes(row.ssid)) {
-        return;
-      }
       setRows((prev) => [...prev, row]);
     });
 

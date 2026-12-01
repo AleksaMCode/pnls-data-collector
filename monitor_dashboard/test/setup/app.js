@@ -13,7 +13,7 @@ import {
 
 vi.mock('firebase/app', () => import('../support/fakeFirebase/app'));
 vi.mock('firebase/auth', () => import('../support/fakeFirebase/auth'));
-vi.mock('@firebase/database', () => import('../support/fakeFirebase/database'));
+vi.mock('firebase/database', () => import('../support/fakeFirebase/database'));
 // Leaflet needs a real layout and canvas; the stand-ins render the map's data as plain elements.
 vi.mock('react-leaflet', () => import('../support/reactLeafletStub'));
 vi.mock('leaflet.heat', () => import('../support/leafletHeatStub'));
