@@ -4,11 +4,6 @@
       "count": 1
     }
   },
-  "src/components/dashboard/DeviceView.jsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "src/components/dashboard/LiveCountProvider.jsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
