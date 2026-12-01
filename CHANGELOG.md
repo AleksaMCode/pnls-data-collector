@@ -30,6 +30,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `stats-api` Docker image no longer includes local dotenv files (`.env`, `.env.local` and other variants). A new `stats_api/Dockerfile.dockerignore` leaves them out of the build, and the settings come from the container's environment, as `env_file` in `docker-compose.yml` already provides them. Git now also ignores `.env.*` files, except the `.env.template` ones. PR #496
 - Docker images built from the repository root no longer include local secret files. A new root `.dockerignore` leaves out `.env` files, `firebase_credentials.json` and `*.pem` keys. `aggregator` (with its worker and Flower) and `firebase-housekeeping` now mount their `firebase_credentials.json`, and `aggregator` its `private_key.pem`, read-only. `cloudflare-limit-notifier` mounts its `.env` instead of copying it, like the other Go notifiers. PR #496
 - `monitor-dashboard` `.Dockerignore` is renamed to `.dockerignore`, the only name Docker reads on a case-sensitive file system, so its rules now apply on Linux. It also leaves out `.env.*` files. PR #496
+- `stats-api` `/stats/probe-requests-per-device` now returns one value per calendar day of the last `n_days` (today excluded), with 0 on days a device has no data. It used to leave those days out, which moved a device's later values onto the wrong days in the dashboard's cumulative chart. PR #510
+- `monitor-dashboard` signing out now clears the query cache, so the next sign-in in the same tab fetches its own stats instead of showing the previous viewer's cached data. PR #510
+- `monitor-dashboard` device page keeps the live rows that match an SSID filter, so removing the filter shows them again. They used to be dropped when they arrived. PR #510
+- `monitor-dashboard` `StatCard` prop types now match what the cards are given: `value` is a number, and `trend` and `data` are optional. They were declared as a required string, a required trend and required data, so React logged warnings in development. PR #510
+- `monitor-dashboard` imports the Realtime Database API from the public `firebase/database` entry point instead of the internal `@firebase/database` package, and `PublicRoute` no longer reads a `loading` value the auth context never provides. PR #510
 
 ## [3.3.0] - 2026-11-27
 

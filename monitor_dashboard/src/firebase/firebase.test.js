@@ -14,7 +14,7 @@ vi.mock('firebase/auth', async () => ({
   ...(await import('../../test/support/fakeFirebase/auth')),
   connectAuthEmulator: vi.fn(),
 }));
-vi.mock('@firebase/database', async () => ({
+vi.mock('firebase/database', async () => ({
   ...(await import('../../test/support/fakeFirebase/database')),
   connectDatabaseEmulator: vi.fn(),
 }));
@@ -57,7 +57,7 @@ describe('emulator connection', () => {
   it('connects to no emulator by default', async () => {
     const fresh = await loadFreshModule();
     const { connectAuthEmulator } = await import('firebase/auth');
-    const { connectDatabaseEmulator } = await import('@firebase/database');
+    const { connectDatabaseEmulator } = await import('firebase/database');
 
     await fresh.fetchDeviceOnlineStatus(['RPI-1']);
 
@@ -70,7 +70,7 @@ describe('emulator connection', () => {
     vi.stubEnv('VITE_FIREBASE_DATABASE_EMULATOR_HOST', '127.0.0.1:9000');
     const fresh = await loadFreshModule();
     const { connectAuthEmulator } = await import('firebase/auth');
-    const { connectDatabaseEmulator } = await import('@firebase/database');
+    const { connectDatabaseEmulator } = await import('firebase/database');
 
     await fresh.fetchDeviceOnlineStatus(['RPI-1', 'RPI-2']);
     await fresh.fetchDeviceOnlineStatus(['RPI-1']);
@@ -92,7 +92,7 @@ describe('emulator connection', () => {
   it('keeps the host of an IPv6 emulator address whole', async () => {
     vi.stubEnv('VITE_FIREBASE_DATABASE_EMULATOR_HOST', '[::1]:9000');
     const fresh = await loadFreshModule();
-    const { connectDatabaseEmulator } = await import('@firebase/database');
+    const { connectDatabaseEmulator } = await import('firebase/database');
 
     fresh.getFirebaseDb();
 

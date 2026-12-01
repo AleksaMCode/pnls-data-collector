@@ -117,7 +117,7 @@ describe('live table', () => {
     expect(screen.getByText(`${TODAY} 10:00:04`)).toBeInTheDocument();
   });
 
-  it('hides SSIDs the viewer filters out, and stops filtering when the filters are cleared', async () => {
+  it('hides SSIDs the viewer filters out, and shows them again when the filters are cleared', async () => {
     const { user } = renderApp({ route: '/device/RPI-1' });
     await waitForTotals();
     await turnOnLiveView(user);
@@ -137,8 +137,12 @@ describe('live table', () => {
     expect(
       screen.queryByText('Noisy', { selector: '.MuiChip-label' }),
     ).toBeNull();
+    // The rows that arrived while filtered come back, in the order they arrived.
+    expect(liveSsids()).toEqual(['Noisy', 'Quiet']);
     addRow('CERN', '10:00:03');
-    await waitFor(() => expect(liveSsids()).toEqual(['Quiet', 'CERN']));
+    await waitFor(() =>
+      expect(liveSsids()).toEqual(['Noisy', 'Quiet', 'CERN']),
+    );
   });
 
   it('removes one filter with its chip', async () => {

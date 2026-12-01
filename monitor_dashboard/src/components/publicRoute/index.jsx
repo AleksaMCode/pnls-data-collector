@@ -2,9 +2,7 @@ import { Navigate } from 'react-router-dom';
 import { useAuth } from '../../context/authContext';
 
 const PublicRoute = ({ children }) => {
-  const { userLoggedIn, loading } = useAuth();
-
-  if (loading) return null;
+  const { userLoggedIn } = useAuth();
 
   return userLoggedIn ? <Navigate to="/home" replace /> : children;
 };

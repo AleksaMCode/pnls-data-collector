@@ -19,7 +19,13 @@ import {
   Typography,
 } from '@mui/material';
 import { Navigate, useParams } from 'react-router-dom';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { subscribeToDeviceLiveData } from '../../firebase/firebase';
 import {
   fetchDeviceDataSeries,
@@ -27,6 +33,7 @@ import {
 } from '../../statsApi/StatsApi';
 import { FilterAlt } from '@mui/icons-material';
 import StatCard from './StatCard';
+import { createLiveRowLog } from './liveRowLog';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 
@@ -62,10 +69,10 @@ export default function DeviceView() {
   const { t } = useTranslation();
   const { deviceId } = useParams();
   const normalizedDeviceId = decodeURIComponent(deviceId ?? '');
-  const [rows, setRows] = useState([]);
+  const [rowLog] = useState(createLiveRowLog);
+  useSyncExternalStore(rowLog.subscribe, rowLog.getVersion);
   const [filterInput, setFilterInput] = useState('');
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
-  const filtersRef = useRef(filters);
   const bottomRef = useRef(null);
   const { enabled } = useLiveCount();
 
@@ -102,23 +109,18 @@ export default function DeviceView() {
   }, [deviceSeriesQuery.data]);
 
   useEffect(() => {
-    filtersRef.current = filters;
-  }, [filters]);
-
-  useEffect(() => {
     if (!normalizedDeviceId || !enabled) return;
 
-    setRows([]);
+    rowLog.clear();
 
-    const unsubscribe = subscribeToDeviceLiveData(normalizedDeviceId, (row) => {
-      if (filtersRef.current.includes(row.ssid)) {
-        return;
-      }
-      setRows((prev) => [...prev, row]);
-    });
+    // Keep every row: the SSID filters apply when rendering, so removing a filter brings its rows
+    // back. The log appends in place, so an arrival doesn't copy the rows that came before it.
+    const unsubscribe = subscribeToDeviceLiveData(normalizedDeviceId, (row) =>
+      rowLog.append(row),
+    );
 
     return () => unsubscribe();
-  }, [enabled, normalizedDeviceId]);
+  }, [enabled, normalizedDeviceId, rowLog]);
   const handleFilterKeyDown = (e) => {
     if (e.key === 'Enter' && filterInput.trim()) {
       const value = filterInput.trim();
@@ -132,7 +134,7 @@ export default function DeviceView() {
     }
   };
 
-  const filteredRows = rows.filter((row) => !filters.includes(row.ssid));
+  const filteredRows = rowLog.visibleRows(filters);
 
   useEffect(() => {
     if (filteredRows.length > 0 && bottomRef.current) {

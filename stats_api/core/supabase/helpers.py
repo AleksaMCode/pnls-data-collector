@@ -111,35 +111,27 @@ def fetch_previous_n_days_totals(n_days: int = 30, tz: str = "Europe/Paris") -> 
 def fetch_probe_requests_per_device_last_n_days(
     n_days: int = 30, tz: str = "Europe/Paris"
 ) -> dict[str, list[int]]:
-    today = today_in_tz(tz)
+    # The same calendar days the dashboard labels its chart with, oldest first. A device gets 0 on
+    # the days it has no row, so every list has one value per day and lines up with the others.
+    dates = last_n_dates_excluding_today(n_days=n_days, tz=tz)
+    day_index = {day: index for index, day in enumerate(dates)}
 
     with _session() as db:
-        date_rows = (
-            db.query(DeviceDailyImports.date)
-            .filter(DeviceDailyImports.date < today)
-            .distinct()
-            .order_by(DeviceDailyImports.date)
-            .all()
-        )
-        filtered_dates = [row[0] for row in date_rows][-n_days:]
-
-        if not filtered_dates:
-            return {}
-
         rows = (
             db.query(
                 DeviceDailyImports.date,
                 DeviceDailyImports.device_id,
                 DeviceDailyImports.probes,
             )
-            .filter(DeviceDailyImports.date.in_(filtered_dates))
-            .order_by(DeviceDailyImports.date, DeviceDailyImports.device_id)
+            .filter(DeviceDailyImports.date.in_(dates))
+            .order_by(DeviceDailyImports.device_id)
             .all()
         )
 
     per_device: dict[str, list[int]] = {}
-    for _, device_id, probes in rows:
-        per_device.setdefault(device_id, []).append(scalar_to_int(probes))
+    for day, device_id, probes in rows:
+        series = per_device.setdefault(device_id, [0] * len(dates))
+        series[day_index[day]] = scalar_to_int(probes)
     return per_device
 
 

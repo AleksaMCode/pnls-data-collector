@@ -1,0 +1,4 @@
+# Check text files out with LF line endings on every OS, whatever `core.autocrlf` says, so the
+# formatters (Prettier's `endOfLine: "lf"`, ruff, gofmt) and the shell scripts copied into Linux
+# images all get LF. Git detects binary files itself and leaves them unchanged.
+* text=auto eol=lf

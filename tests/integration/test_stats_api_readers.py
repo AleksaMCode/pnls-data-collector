@@ -98,16 +98,15 @@ class TestSeries(ReaderTestCase):
         )
 
     def test_probe_requests_per_device_over_the_last_days(self):
-        self.assertEqual(
-            supabase_helpers.fetch_probe_requests_per_device_last_n_days(n_days=30),
-            {"RPI-1": [20, 15, 10], "RPI-2": [100, 10, 5]},
-        )
+        result = supabase_helpers.fetch_probe_requests_per_device_last_n_days(n_days=30)
 
-    @unittest.expectedFailure
+        # One value per calendar day, oldest first: June 12, 13 and 14 end the series, and
+        # RPI-2's May 10 row is older than 30 days.
+        self.assertEqual(result["RPI-1"], [0] * 27 + [20, 15, 10])
+        self.assertEqual(result["RPI-2"], [0] * 27 + [10, 0, 5])
+
     def test_probe_requests_per_device_are_aligned_by_day(self):
-        """Known bug: a device's list only has the days it has rows for, so RPI-2's June 14 value
-        moves to June 13. Remove the decorator once missing days are filled with 0.
-        """
+        """RPI-2 has no row on June 13, so that day is 0 and June 14 keeps its place."""
         result = supabase_helpers.fetch_probe_requests_per_device_last_n_days(n_days=3)
 
         self.assertEqual(result["RPI-2"], [10, 0, 5])

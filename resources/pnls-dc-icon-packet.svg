@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">PNLS-DC: a probe request travelling from a phone to a single-board computer</title>
+  <!-- Badge background: dark so it reads on both light and dark Markdown themes. -->
+  <rect width="128" height="128" rx="28" fill="#0f1b2d"/>
+
+  <!-- Phone sending the probe request. -->
+  <rect x="14" y="22" width="26" height="44" rx="5" fill="#1c2430" stroke="#5ec8ff" stroke-width="2.5"/>
+  <rect x="18.5" y="28" width="17" height="30" rx="1.5" fill="#24486b"/>
+  <circle cx="27" cy="61.5" r="1.6" fill="#5ec8ff"/>
+
+  <!-- Path of the probe request, from the phone to the antenna. -->
+  <path d="M42 40 Q76 18 102 54" fill="none" stroke="#5ec8ff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7" opacity="0.8"/>
+
+  <!-- The probe request: a small packet, with speed lines behind it. -->
+  <g stroke="#ffb547" stroke-width="2.5" stroke-linecap="round" opacity="0.6">
+    <path d="M52 31 H60 M50 37 H58"/>
+  </g>
+  <g transform="rotate(14 72 31)">
+    <rect x="63" y="23" width="18" height="15" rx="3" fill="#ffb547"/>
+    <rect x="63" y="23" width="18" height="5" rx="2" fill="#e08a1e"/>
+    <path d="M67 32.5 H77" stroke="#0f1b2d" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  </g>
+
+  <!-- Single-board computer with its antenna. -->
+  <path d="M104 80 V58" stroke="#a7b4c6" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="104" cy="56" r="3.5" fill="#a7b4c6"/>
+  <rect x="44" y="78" width="70" height="34" rx="5" fill="#2e9d5b" stroke="#1d6b3c" stroke-width="2"/>
+  <g fill="#f2c14e">
+    <rect x="50" y="82" width="4" height="4" rx="1"/>
+    <rect x="57" y="82" width="4" height="4" rx="1"/>
+    <rect x="64" y="82" width="4" height="4" rx="1"/>
+    <rect x="71" y="82" width="4" height="4" rx="1"/>
+    <rect x="78" y="82" width="4" height="4" rx="1"/>
+    <rect x="85" y="82" width="4" height="4" rx="1"/>
+    <rect x="92" y="82" width="4" height="4" rx="1"/>
+  </g>
+  <g stroke="#a7e3bf" stroke-width="1.5" stroke-linecap="round" opacity="0.8">
+    <path d="M60 96 H68 M60 102 H68 M88 96 H96 M88 102 H96"/>
+  </g>
+  <rect x="68" y="91" width="20" height="16" rx="2" fill="#1c2430"/>
+  <rect x="71" y="94" width="4" height="4" rx="1" fill="#3a4658"/>
+  <g fill="#0f1b2d" stroke="#f2c14e" stroke-width="1.5">
+    <circle cx="50" cy="106" r="2.5"/>
+    <circle cx="108" cy="106" r="2.5"/>
+  </g>
+</svg>
