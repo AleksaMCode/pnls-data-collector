@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">PNLS-DC: a single-board computer capturing Wi-Fi probe requests</title>
+  <!-- Badge background: dark so it reads on both light and dark Markdown themes. -->
+  <rect width="128" height="128" rx="28" fill="#0f1b2d"/>
+
+  <!-- Wi-Fi arcs coming off the board. -->
+  <g fill="none" stroke="#5ec8ff" stroke-width="7" stroke-linecap="round">
+    <path d="M54.1 58.1 A14 14 0 0 1 73.9 58.1"/>
+    <path d="M45.6 49.6 A26 26 0 0 1 82.4 49.6" opacity="0.75"/>
+    <path d="M37.1 41.1 A38 38 0 0 1 90.9 41.1" opacity="0.5"/>
+  </g>
+
+  <!-- Single-board computer. -->
+  <rect x="26" y="70" width="76" height="42" rx="6" fill="#2e9d5b" stroke="#1d6b3c" stroke-width="2"/>
+  <!-- GPIO header. -->
+  <g fill="#f2c14e">
+    <rect x="35" y="74" width="4" height="4" rx="1"/>
+    <rect x="42" y="74" width="4" height="4" rx="1"/>
+    <rect x="49" y="74" width="4" height="4" rx="1"/>
+    <rect x="56" y="74" width="4" height="4" rx="1"/>
+    <rect x="63" y="74" width="4" height="4" rx="1"/>
+    <rect x="70" y="74" width="4" height="4" rx="1"/>
+    <rect x="77" y="74" width="4" height="4" rx="1"/>
+    <rect x="84" y="74" width="4" height="4" rx="1"/>
+    <rect x="91" y="74" width="4" height="4" rx="1"/>
+  </g>
+  <!-- Processor and its traces. -->
+  <g stroke="#a7e3bf" stroke-width="1.5" stroke-linecap="round" opacity="0.8">
+    <path d="M44 95 H54 M44 101 H54 M74 95 H84 M74 101 H84"/>
+  </g>
+  <rect x="54" y="88" width="20" height="18" rx="2" fill="#1c2430"/>
+  <rect x="57" y="91" width="4" height="4" rx="1" fill="#3a4658"/>
+  <!-- Mounting holes. -->
+  <g fill="#0f1b2d" stroke="#f2c14e" stroke-width="1.5">
+    <circle cx="32" cy="106" r="2.5"/>
+    <circle cx="96" cy="106" r="2.5"/>
+  </g>
+</svg>
