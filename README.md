@@ -1,8 +1,4 @@
-<a href="https://github.com/AleksaMCode/pnls-data-collector/" target="_blank">
-   <img width="150" align="right" src="./resources/pnls-dc-icon-packet.svg"></img>
-</a>
-
-# Preferred Network List Sniffer Data Collector - PNLS-DC
+# <img src="./resources/pnls-dc-icon-packet.svg" alt="PNLS-DC logo" width="150" align="right"> Preferred Network List Sniffer Data Collector - PNLS-DC
 
 ![Deploy](https://github.com/AleksaMCode/pnls-data-collector/actions/workflows/deploy.yml/badge.svg?branch=master)
 [![License: GPL-2.0](https://img.shields.io/badge/license-GPLv2.0-red.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
