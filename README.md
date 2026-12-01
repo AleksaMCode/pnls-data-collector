@@ -1,3 +1,7 @@
+<a href="https://github.com/AleksaMCode/pnls-data-collector/" target="_blank">
+   <img width="150" align="right" src="./resources/pnls-dc-icon-packet.svg"></img>
+</a>
+
 # Preferred Network List Sniffer Data Collector - PNLS-DC
 
 ![Deploy](https://github.com/AleksaMCode/pnls-data-collector/actions/workflows/deploy.yml/badge.svg?branch=master)
